@@ -1,0 +1,950 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+
+  /* سطوح معنایی — در تم روز با CSS vars عوض می‌شوند */
+  --color-page: #04070d;
+  --color-panel: #070b13;
+  --color-modal: #0a1018;
+  --color-field: #0b1120;
+  --color-ink: #e2e8f0;
+}
+
+/* ─── رنگ‌های اصلی تم (سبز پیش‌فرض) ─── */
+:root,
+.theme-green {
+  --accent-1: #34d399;
+  --accent-2: #22d3ee;
+  --accent-glow: rgba(52, 211, 153, 0.65);
+  --accent-glow-soft: rgba(45, 212, 191, 0.4);
+}
+
+/* ─── تم روز — سفید و آبی ☀️ ───
+   اینورت هوشمند: سفید → سرمه‌ای (متن‌ها)، slate وارونه،
+   سبز → آبی. پس همه کلاس‌های تم شب خودکار به روز تبدیل می‌شوند. */
+.theme-light {
+  --accent-1: #2563eb;
+  --accent-2: #0ea5e9;
+  --accent-glow: rgba(37, 99, 235, 0.45);
+  --accent-glow-soft: rgba(14, 165, 233, 0.3);
+
+  /* سطوح ملایم — سفید ملایم/آبی‌کدر، نه سفید خالص اذیت‌کننده */
+  --color-page: #eef2f9;
+  --color-panel: #f7f9fd;
+  --color-modal: #f7f9fd;
+  --color-field: #ffffff;
+  --color-ink: #16233c;
+
+  /* سفید → سرمه‌ای (عنوان‌ها و متن‌های روشن) */
+  --color-white: #0f172a;
+
+  /* سبز → آبی */
+  --color-emerald-50: #eff6ff;
+  --color-emerald-100: #dbeafe;
+  --color-emerald-200: #bfdbfe;
+  --color-emerald-300: #60a5fa;
+  --color-emerald-400: #3b82f6;
+  --color-emerald-500: #2563eb;
+  --color-emerald-600: #1d4ed8;
+  --color-emerald-700: #1e40af;
+  --color-emerald-800: #1e3a8a;
+  --color-emerald-900: #172554;
+  --color-emerald-950: #0b1120;
+
+  /* فیروزه‌ای → آسمانی */
+  --color-teal-50: #f0f9ff;
+  --color-teal-100: #e0f2fe;
+  --color-teal-200: #bae6fd;
+  --color-teal-300: #7dd3fc;
+  --color-teal-400: #38bdf8;
+  --color-teal-500: #0ea5e9;
+  --color-teal-600: #0284c7;
+  --color-teal-700: #0369a1;
+  --color-teal-800: #075985;
+  --color-teal-900: #0c4a6e;
+  --color-teal-950: #082f49;
+
+  /* slate وارونه — متن‌های خاکستری روشن → تیره */
+  --color-slate-50: #0f172a;
+  --color-slate-100: #1e293b;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-400: #64748b;
+  --color-slate-500: #64748b;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+}
+
+/* جزئیات بافت در تم روز */
+.theme-light .bg-grid {
+  background-image: linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+}
+.theme-light .scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(37, 99, 235, 0.03) 0px,
+    rgba(37, 99, 235, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+.theme-light .vignette {
+  opacity: 0.07;
+}
+.theme-light .sheen::after {
+  background: linear-gradient(100deg, transparent, rgba(37, 99, 235, 0.07), transparent);
+}
+
+/* حباب‌های نئونی در تم روز — آبی ملایم */
+.theme-light .aurora-blob {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+}
+.theme-light .ring-pulse {
+  border-color: rgba(37, 99, 235, 0.35) !important;
+}
+
+/* ✳️ تبدیل رنگ‌های هاردکد سبز به آبی در تم روز —
+   اینورت پالت فقط emerald/teal را می‌گرفت؛ این‌جا رنگ‌های inline/ثابت هم آبی می‌شوند */
+.theme-light .text-emerald-200,
+.theme-light .text-emerald-300 {
+  color: #60a5fa !important;
+}
+.theme-light .border-emerald-400\/20,
+.theme-light .border-emerald-400\/25,
+.theme-light .border-emerald-400\/30,
+.theme-light .border-emerald-400\/35,
+.theme-light .border-emerald-400\/40,
+.theme-light .border-emerald-400\/50,
+.theme-light .border-emerald-400\/60 {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+.theme-light .bg-emerald-400\/5,
+.theme-light .bg-emerald-400\/10,
+.theme-light .bg-emerald-400\/15,
+.theme-light .bg-emerald-400\/20 {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+.theme-light .bg-emerald-500,
+.theme-light .bg-emerald-400 {
+  background-color: #2563eb !important;
+}
+.theme-light .via-emerald-400\/70,
+.theme-light .via-emerald-400\/80 {
+  --tw-gradient-stops: transparent, rgba(96, 165, 250, 0.7), transparent !important;
+}
+.theme-light .from-emerald-400,
+.theme-light .from-emerald-500 {
+  --tw-gradient-from: #2563eb !important;
+}
+.theme-light .to-teal-500,
+.theme-light .to-teal-600 {
+  --tw-gradient-to: #0ea5e9 !important;
+}
+.theme-light .via-teal-300 {
+  --tw-gradient-stops: #7dd3fc, #7dd3fc !important;
+}
+.theme-light .via-teal-500 {
+  --tw-gradient-stops: #0ea5e9, #0ea5e9 !important;
+}
+.theme-light .text-emerald-950 {
+  color: #ffffff !important;
+}
+.theme-light .hover\:bg-emerald-400:hover {
+  background-color: #3b82f6 !important;
+}
+.theme-light .hover\:bg-emerald-500\/30:hover {
+  background-color: rgba(37, 99, 235, 0.25) !important;
+}
+
+/* عناصر کهربایی/طلایی (تاج، مدال، هشدار) — در تم روز ملایم‌تر و خوانا */
+.theme-light .text-amber-200,
+.theme-light .text-amber-300 {
+  color: #b45309 !important;
+}
+.theme-light .bg-amber-400\/10 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+.theme-light .bg-amber-400\/15 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+.theme-light .border-amber-400\/20,
+.theme-light .border-amber-400\/25,
+.theme-light .border-amber-400\/30,
+.theme-light .border-amber-400\/40 {
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+.theme-light .text-gold {
+  color: #b45309 !important;
+  text-shadow: none !important;
+}
+.theme-light .via-amber-500,
+.theme-light .via-amber-400 {
+  --tw-gradient-stops: #f59e0b, #f59e0b !important;
+}
+.theme-light .from-amber-300 {
+  --tw-gradient-from: #fcd34d !important;
+}
+.theme-light .to-yellow-700 {
+  --tw-gradient-to: #b45309 !important;
+}
+.theme-light .hover\:text-amber-300:hover {
+  color: #b45309 !important;
+}
+.theme-light .hover\:bg-amber-400\/10:hover {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+.theme-light .text-amber-200\/80,
+.theme-light .text-amber-200\/90 {
+  color: rgba(180, 83, 9, 0.85) !important;
+}
+.theme-light .border-amber-400\/30 {
+  border-color: rgba(217, 119, 6, 0.3) !important;
+}
+.theme-light .bg-amber-400\/\[0\.04\],
+.theme-light .bg-amber-400\/\[0\.05\],
+.theme-light .bg-amber-400\/\[0\.06\],
+.theme-light .bg-amber-400\/\[0\.07\],
+.theme-light .bg-amber-400\/\[0\.08\] {
+  background-color: rgba(245, 158, 11, 0.07) !important;
+}
+.theme-light .bg-gradient-to-l.from-amber-400\/\[0\.06\] {
+  background-image: linear-gradient(to left, rgba(245, 158, 11, 0.08), transparent, transparent) !important;
+}
+.theme-light .bg-amber-400\/15 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+.theme-light .bg-amber-500\/10 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+/* تگ رنک در چت — تیره‌تر برای خوانایی روی لایت */
+.theme-light .bg-cyan-400\/15 {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+}
+.theme-light .text-cyan-300 {
+  color: #0369a1 !important;
+}
+.theme-light .hover\:text-cyan-300:hover,
+.theme-light .hover\:text-cyan-200:hover {
+  color: #0369a1 !important;
+}
+.theme-light .text-emerald-50 {
+  color: #eff6ff !important;
+}
+.theme-light .from-emerald-500\/20 {
+  --tw-gradient-from: rgba(37, 99, 235, 0.18) !important;
+}
+.theme-light .to-teal-500\/20 {
+  --tw-gradient-to: rgba(14, 165, 233, 0.18) !important;
+}
+.theme-light .hover\:text-emerald-300:hover,
+.theme-light .hover\:text-emerald-200:hover {
+  color: #2563eb !important;
+}
+.theme-light .hover\:bg-emerald-400\/10:hover {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+}
+.theme-light .hover\:bg-emerald-400\/20:hover {
+  background-color: rgba(37, 99, 235, 0.16) !important;
+}
+.theme-light .hover\:bg-emerald-400\/\[0\.04\]:hover {
+  background-color: rgba(37, 99, 235, 0.05) !important;
+}
+.theme-light .hover\:border-emerald-400\/30:hover,
+.theme-light .hover\:border-emerald-400\/40:hover {
+  border-color: rgba(96, 165, 250, 0.5) !important;
+}
+.theme-light .focus\:border-emerald-400\/50:focus,
+.theme-light .focus\:border-emerald-400\/60:focus {
+  border-color: rgba(96, 165, 250, 0.6) !important;
+}
+.theme-light .focus\:ring-emerald-400\/20:focus {
+  --tw-ring-color: rgba(37, 99, 235, 0.2) !important;
+}
+.theme-light .shadow-emerald-500\/20 {
+  --tw-shadow-color: rgba(37, 99, 235, 0.2) !important;
+  --tw-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2), 0 4px 6px -4px rgba(37, 99, 235, 0.2) !important;
+}
+.theme-light .shadow-\[inset_0_0_0_1px_rgba\(52\2c 211\2c 153\2c 0\.25\)\] {
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.3) !important;
+}
+.theme-light .shadow-\[0_0_14px_rgba\(52\2c 211\2c 153\2c 0\.9\)\] {
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.55) !important;
+}
+.theme-light .shadow-\[0_0_24px_-6px_rgba\(52\2c 211\2c 153\2c 0\.5\)\] {
+  box-shadow: 0 0 24px -6px rgba(37, 99, 235, 0.45) !important;
+}
+.theme-light .shadow-\[0_0_60px_-10px_rgba\(52\2c 211\2c 153\2c 0\.5\)\] {
+  box-shadow: 0 0 60px -10px rgba(37, 99, 235, 0.4) !important;
+}
+.theme-light .shadow-\[0_6px_18px_-6px_rgba\(52\2c 211\2c 153\2c 0\.5\)\] {
+  box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.35) !important;
+}
+
+html {
+  scroll-behavior: auto;
+  color-scheme: dark;
+}
+
+/* آپشن‌های منوی سلکت — همیشه تاریک و خوانا */
+select option,
+select optgroup {
+  background-color: var(--color-field);
+  color: var(--color-ink);
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgb(16 185 129 / 0.35);
+  color: #fff;
+}
+
+/* ───────── اسکرول‌بار ───────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ───────── افکت‌ها ───────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-pop {
+  animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-float {
+  animation: floatY 4s ease-in-out infinite;
+}
+.anim-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+.delay-2 {
+  animation-delay: 0.16s;
+}
+.delay-3 {
+  animation-delay: 0.24s;
+}
+.delay-4 {
+  animation-delay: 0.32s;
+}
+.delay-5 {
+  animation-delay: 0.4s;
+}
+
+/* شیشه */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+/* شبکه پس‌زمینه */
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 100%);
+}
+
+/* ────────────────────────────────────────────────
+   متن نئونی — نسخه کاملاً ایمن و همیشه خوانا
+   ──────────────────────────────────────────────── */
+.text-neon {
+  color: var(--accent-1);
+  text-shadow:
+    0 0 10px var(--accent-glow),
+    0 0 28px var(--accent-glow-soft),
+    0 0 60px rgba(56, 189, 248, 0.25);
+}
+
+.text-gold {
+  color: #fbbf24;
+  text-shadow:
+    0 0 10px rgba(251, 191, 36, 0.55),
+    0 0 28px rgba(245, 158, 11, 0.35);
+}
+
+/* ───────── افکت‌های پیشرفته ───────── */
+
+/* ریپل دکمه */
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+/* پرتو مرزی */
+@keyframes beam {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(430%);
+  }
+}
+.border-beam {
+  animation: beam 3.2s linear infinite;
+}
+
+/* مارکی */
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.marquee {
+  animation: marquee 24s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* آرورا */
+@keyframes auroraMove {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+  66% {
+    transform: translate(-50px, 50px) scale(0.9);
+  }
+}
+.aurora-blob {
+  animation: auroraMove 16s ease-in-out infinite;
+}
+.aurora-delay-1 {
+  animation-delay: -5.5s;
+}
+.aurora-delay-2 {
+  animation-delay: -11s;
+}
+
+/* گلیچ */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.glitch::before {
+  color: #f43f5e;
+  transform: translate(-2px, 0);
+  clip-path: inset(0 0 55% 0);
+  animation: glitchA 2.8s infinite linear alternate-reverse;
+  opacity: 0.7;
+}
+.glitch::after {
+  color: var(--accent-2);
+  transform: translate(2px, 0);
+  clip-path: inset(45% 0 0 0);
+  animation: glitchB 2.1s infinite linear alternate-reverse;
+  opacity: 0.7;
+}
+@keyframes glitchA {
+  0%,
+  90% {
+    transform: translate(-2px, 0);
+  }
+  92% {
+    transform: translate(-5px, -2px);
+    clip-path: inset(0 0 70% 0);
+  }
+  96% {
+    transform: translate(-3px, 2px);
+  }
+  100% {
+    transform: translate(-2px, 0);
+  }
+}
+@keyframes glitchB {
+  0%,
+  86% {
+    transform: translate(2px, 0);
+  }
+  88% {
+    transform: translate(5px, 2px);
+    clip-path: inset(30% 0 0 0);
+  }
+  94% {
+    transform: translate(3px, -2px);
+  }
+  100% {
+    transform: translate(2px, 0);
+  }
+}
+
+/* چرخش کلمه — فقط حرکت عمودی؛ متن همیشه قابل مشاهده می‌ماند */
+@keyframes wordIn {
+  from {
+    transform: translateY(0.6em);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.anim-word {
+  display: inline-block;
+  animation: wordIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* مکان‌نمای تایپ */
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.typing-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-right: 3px;
+  background: var(--accent-1);
+  vertical-align: -0.15em;
+  animation: caretBlink 0.8s step-end infinite;
+}
+
+/* زیرخط متحرک لینک */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* شیفت گرادیان */
+@keyframes gradientShift {
+  to {
+    background-position: 200% center;
+  }
+}
+.gradient-shift {
+  background-size: 200% auto;
+  animation: gradientShift 4s linear infinite;
+}
+
+/* پالس گلو */
+.pulse-glow {
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+
+/* اسکلتون شیمر */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.04) 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* لیفت کارت */
+.lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -18px rgba(52, 211, 153, 0.35);
+}
+
+/* ═══════════ حال‌وهوای گنگ ═══════════ */
+
+/* وینیِت سینمایی — تاریکی لبه‌ها */
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* اسکن‌لاین — بافت VHS متحرک */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+@keyframes scanMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 8px; }
+}
+.scanlines-anim {
+  animation: scanMove 0.7s linear infinite;
+}
+
+/* سوسوی نئون — مثل تابلوهای روشن شهر */
+@keyframes neonFlicker {
+  0%, 100% { opacity: 1; }
+  41.5% { opacity: 1; }
+  42% { opacity: 0.55; }
+  42.5% { opacity: 1; }
+  44% { opacity: 0.7; }
+  44.5% { opacity: 1; }
+  92% { opacity: 1; }
+  92.5% { opacity: 0.65; }
+  93% { opacity: 1; }
+}
+.neon-flicker {
+  animation: neonFlicker 4.5s linear infinite;
+}
+
+/* قاب گرادیانی متحرک دور عنصر */
+@keyframes borderSweep {
+  to { background-position: 200% 50%; }
+}
+.animated-border {
+  position: relative;
+}
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    var(--accent-1),
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(255, 255, 255, 0.06) 65%,
+    var(--accent-2)
+  );
+  background-size: 200% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: borderSweep 4s linear infinite;
+  pointer-events: none;
+}
+
+/* دود معلق */
+@keyframes smokeRise {
+  0% { transform: translateY(60px) translateX(0) scale(0.5); opacity: 0; }
+  30% { opacity: 0.4; }
+  100% { transform: translateY(-240px) translateX(36px) scale(1.9); opacity: 0; }
+}
+.smoke {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.16), transparent 70%);
+  filter: blur(18px);
+  animation: smokeRise linear infinite;
+  pointer-events: none;
+}
+
+/* حلقه پالس لوگو */
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.ring-pulse {
+  animation: ringPulse 2.6s ease-out infinite;
+}
+
+/* درخشش برق روی دکمه‌ها */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -160%;
+  height: 100%;
+  width: 55%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+.btn-sweep:hover::after {
+  left: 160%;
+}
+
+/* تیکر‌تاپ خبری گنگ */
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 22s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ═══════════ تحول سینمایی — ریویل سه‌بعدی ═══════════ */
+.rv-wait {
+  opacity: 0;
+}
+.rv-go {
+  animation-fill-mode: both;
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.18, 1.18, 0.4, 1);
+}
+@keyframes rv3dUp {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateY(70px) rotateX(32deg) scale(0.96);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) rotateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes rv3dLeft {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateX(-80px) rotateY(28deg) rotateZ(2deg);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateX(0) rotateY(0) rotateZ(0);
+    filter: blur(0);
+  }
+}
+@keyframes rv3dRight {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateX(80px) rotateY(-28deg) rotateZ(-2deg);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateX(0) rotateY(0) rotateZ(0);
+    filter: blur(0);
+  }
+}
+@keyframes rvPop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-4deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+.rv-up {
+  animation-name: rv3dUp;
+}
+.rv-left {
+  animation-name: rv3dLeft;
+}
+.rv-right {
+  animation-name: rv3dRight;
+}
+.rv-zoom {
+  animation-name: rvPop;
+}
+
+/* ───── ورود سینمایی صفحات — با پرسپکتیو و بلور ───── */
+@keyframes pageIn3d {
+  from {
+    opacity: 0;
+    transform: perspective(1300px) translateY(48px) rotateX(15deg) scale(0.985);
+    filter: blur(9px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1300px) translateY(0) rotateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+.anim-page {
+  animation: pageIn3d 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ───── ذرات آتش معلق (Embers) ───── */
+@keyframes ember {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--o, 0.45);
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--dx, 40px)) scale(0.3);
+    opacity: 0;
+  }
+}
+.ember {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 9999px;
+  background: var(--accent-1);
+  box-shadow: 0 0 10px 1px var(--accent-glow-soft);
+  animation: ember linear infinite;
+  pointer-events: none;
+}
+
+/* ───── درخشش عبوری کارت‌ها ───── */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -140%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.85s ease;
+  pointer-events: none;
+}
+.sheen:hover::after {
+  left: 160%;
+}
+
+/* ───── عنوان شاین متحرک ───── */
+@keyframes shimmerX {
+  to {
+    background-position: 200% center;
+  }
+}
+.title-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, var(--accent-1) 45%, var(--accent-2) 55%, #f1f5f9 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerX 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
